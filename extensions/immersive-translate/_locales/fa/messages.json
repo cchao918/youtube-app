@@ -1,0 +1,185 @@
+{
+  "shortBrandName": {
+    "message": "ترجمه همه جانبه"
+  },
+  "brandName": {
+    "message": "ترجمه همه‌جانبه - ترجمه وب و پی‌دی‌اف"
+  },
+  "brandDescription": {
+    "message": "ترجمهٔ رایگان وب‌سایت، فایل‌های PDF وePub و زیرنویس دوزبانهٔ ویدیو."
+  },
+  "toggleTranslatePage": {
+    "message": "ترجمه به {targetLanguage}"
+  },
+  "toggleTranslateTheWholePage": {
+    "message": "ترجمه تمام برگه/نمایش متن اصلی"
+  },
+  "toggleOnlyTransation": {
+    "message": "به /حالت فقط ترجمه بروید"
+  },
+  "toggleTranslateToThePageEndImmediately": {
+    "message": "از انتهای برگه ترجمه کنید/نمایش متن اصلی"
+  },
+  "toggleTranslateTheMainPage": {
+    "message": "ترجمه قسمت‌های اصلی برگه/نمایش متن اصلی"
+  },
+  "openOptionsPage": {
+    "message": "برگه تنظیمات را باز کنید"
+  },
+  "toggleTranslationMask": {
+    "message": "نمایش/پنهان کردن جلوه تاری ترجمه"
+  },
+  "babelDOC": {
+    "message": "بابل‌داک ترجمه PDF با حفظ طرح‌بندی"
+  },
+  "translateLocalPdfFile": {
+    "message": "ترجمه پرونده PDF محلی"
+  },
+  "openEbookViewer": {
+    "message": "کتاب های الکترونیکی محلی را بخوانید"
+  },
+  "openEbookBuilder": {
+    "message": "کتاب های الکترونیکی دو زبانه EPUB ایجاد کنید"
+  },
+  "translateLocalHtmlFile": {
+    "message": "ترجمهٔ فایل HTML/txt"
+  },
+  "translateLocalSubtitleFile": {
+    "message": "ترجمه فایل های زیرنویس محلی"
+  },
+  "openAboutPage": {
+    "message": "درباره / بازخورد / حمایت مالی"
+  },
+  "translateWithOpenAI": {
+    "message": "از OpenAI برای ترجمه موقتی صفحه فعلی استفاده کنید"
+  },
+  "translateInputBox": {
+    "message": "ترجمه محتوای جعبه ورودی فعلی"
+  },
+  "translateWithTransmart": {
+    "message": "از ترجمه موقتی تنسنت برای صفحه فعلی استفاده کنید"
+  },
+  "translateWithDeepL": {
+    "message": "استفاده موقت از DeepL برای ترجمه صفحه فعلی"
+  },
+  "translateWithBing": {
+    "message": "از ترجمه مایکروسافت برای ترجمه موقتی صفحه فعلی استفاده کنید"
+  },
+  "translateWithGemini": {
+    "message": "به طور موقت از Gemini برای ترجمه صفحه فعلی استفاده کنید"
+  },
+  "toggleVideoSubtitlePreTranslation": {
+    "message": "تغییر زیرنویس دوزبانه با استفاده از تنظیمات ترجمه فرو رفته اولویت دارد"
+  },
+  "toggleMouseHoverTranslateDirectly": {
+    "message": "در صفحه، به طور موقت فعال یا غیرفعال کردن ترجمه مستقیم موس هنگام اشاره"
+  },
+  "translateWithGoogle": {
+    "message": "از ترجمه گوگل برای صفحه فعلی به طور موقت استفاده کنید"
+  },
+  "brandDescriptionForSafari": {
+    "message": "[ترجمه فرو رفته] یک افزونه ترجمه صفحه وب دوزبانه رایگان (متن اصلی / ترجمه) ، در عین حال پشتیبانی از ترجمه PDF و ترجمه کتاب الکترونیکی EPUB با حفظ طرح بندی اصلی سند ، ترجمه زیرنویس دوزبانه ویدئوی آنلاین YouTube / Netflix ، پشتیبانی از خدمات ترجمه اصلی Deepl / Google؛"
+  },
+  "PdfProFile": {
+    "message": "ترجمه PDF Pro محرک هوش مصنوعی"
+  },
+  "textTranslate": {
+    "message": "ترجمه متن"
+  },
+  "translateWithClaude": {
+    "message": "به طور موقت از Claude برای ترجمه صفحه فعلی استفاده کنید."
+  },
+  "toggleTranslatePageOfficialPage": {
+    "message": "ترجمه صفحه وب/نمایش متن اصلی"
+  },
+  "translateText": {
+    "message": "ترجمهٔ \"{text}\""
+  },
+  "translateWithCustom1": {
+    "message": "به طور موقت از یک سرویس ترجمه سفارشی برای ترجمه صفحه فعلی استفاده کنید (1)"
+  },
+  "translateWithCustom3": {
+    "message": "به طور موقت از یک سرویس ترجمه سفارشی برای ترجمه صفحه فعلی استفاده کنید (3)"
+  },
+  "translateWithCustom2": {
+    "message": "به طور موقت از یک سرویس ترجمه سفارشی برای ترجمه صفحه فعلی استفاده کنید (2)"
+  },
+  "translateMangaMenuId": {
+    "message": "ترجمه تصویر/بازیابی تصویر"
+  },
+  "toggleSidePanel": {
+    "message": "باز/بسته کردن پانل کناری"
+  },
+  "openSidePanel": {
+    "message": "باز کردن پانل کناری"
+  },
+  "closeSidePanel": {
+    "message": "بستن پانل کناری"
+  },
+  "openAiWritingModal": {
+    "message": "باز کردن پنجره AI Write"
+  },
+  "legacyShortcut_toggleOnlyTransation": {
+    "message": "【منسوخ】 به /حالت فقط ترجمه بروید"
+  },
+  "legacyShortcut_toggleTranslateToThePageEndImmediately": {
+    "message": "【منسوخ】 از انتهای برگه ترجمه کنید/نمایش متن اصلی"
+  },
+  "legacyShortcut_toggleTranslateTheMainPage": {
+    "message": "【منسوخ】 ترجمه قسمت‌های اصلی برگه/نمایش متن اصلی"
+  },
+  "legacyShortcut_toggleTranslationMask": {
+    "message": "【منسوخ】 نمایش/پنهان کردن جلوه تاری ترجمه"
+  },
+  "legacyShortcut_toggleMouseHoverTranslateDirectly": {
+    "message": "【منسوخ】 در صفحه، به طور موقت فعال یا غیرفعال کردن ترجمه مستقیم موس هنگام اشاره"
+  },
+  "legacyShortcut_openAiWritingModal": {
+    "message": "【منسوخ】 باز کردن پنجره AI Write"
+  },
+  "legacyShortcut_toggleVideoSubtitlePreTranslation": {
+    "message": "【منسوخ】 تغییر زیرنویس دوزبانه با استفاده از تنظیمات ترجمه فرو رفته اولویت دارد"
+  },
+  "legacyShortcut_translateWithOpenAI": {
+    "message": "【منسوخ】 از OpenAI برای ترجمه موقتی صفحه فعلی استفاده کنید"
+  },
+  "legacyShortcut_translateWithDeepL": {
+    "message": "【منسوخ】 استفاده موقت از DeepL برای ترجمه صفحه فعلی"
+  },
+  "legacyShortcut_translateWithGoogle": {
+    "message": "【منسوخ】 از ترجمه گوگل برای صفحه فعلی به طور موقت استفاده کنید"
+  },
+  "legacyShortcut_translateWithTransmart": {
+    "message": "【منسوخ】 از ترجمه موقتی تنسنت برای صفحه فعلی استفاده کنید"
+  },
+  "legacyShortcut_translateWithGemini": {
+    "message": "【منسوخ】 به طور موقت از Gemini برای ترجمه صفحه فعلی استفاده کنید"
+  },
+  "legacyShortcut_translateWithBing": {
+    "message": "【منسوخ】 از ترجمه مایکروسافت برای ترجمه موقتی صفحه فعلی استفاده کنید"
+  },
+  "legacyShortcut_translateWithClaude": {
+    "message": "【منسوخ】 به طور موقت از Claude برای ترجمه صفحه فعلی استفاده کنید."
+  },
+  "legacyShortcut_translateWithCustom1": {
+    "message": "【منسوخ】 به طور موقت از یک سرویس ترجمه سفارشی برای ترجمه صفحه فعلی استفاده کنید (1)"
+  },
+  "legacyShortcut_translateWithCustom2": {
+    "message": "【منسوخ】 به طور موقت از یک سرویس ترجمه سفارشی برای ترجمه صفحه فعلی استفاده کنید (2)"
+  },
+  "legacyShortcut_translateWithCustom3": {
+    "message": "【منسوخ】 به طور موقت از یک سرویس ترجمه سفارشی برای ترجمه صفحه فعلی استفاده کنید (3)"
+  },
+  "legacyShortcut_toggleTranslatePage": {
+    "message": "【منسوخ】 ترجمه صفحه وب/نمایش متن اصلی"
+  },
+  "legacyShortcut_toggleTranslateTheWholePage": {
+    "message": "【منسوخ】 ترجمه تمام برگه/نمایش متن اصلی"
+  },
+  "legacyShortcut_translateInputBox": {
+    "message": "【منسوخ】 ترجمه محتوای جعبه ورودی فعلی"
+  },
+  "legacyShortcut_toggleSidePanel": {
+    "message": "【منسوخ】 باز/بسته کردن پانل کناری"
+  }
+}

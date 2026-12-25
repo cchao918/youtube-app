@@ -1,0 +1,48 @@
+{
+  "name": "youtube-native",
+  "version": "1.0.0",
+  "description": "YouTube 原生桌面客户端（去广告 + 双语字幕 + 视频下载）",
+  "main": "main.js",
+  "author": "chenchao",
+  "homepage": "https://www.youtube.com",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --linux",
+    "dist:deb": "electron-builder --linux deb",
+    "dist:appimage": "electron-builder --linux AppImage"
+  },
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.chenchao.youtube-native",
+    "productName": "YouTube",
+    "executableName": "youtube",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "inject.js",
+      "icons/**/*",
+      "extensions/**/*"
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "icons",
+      "category": "AudioVideo",
+      "maintainer": "chenchao",
+      "synopsis": "YouTube 原生客户端",
+      "description": "去广告、双语字幕的 YouTube 独立桌面应用"
+    },
+    "deb": {
+      "depends": []
+    }
+  }
+}
