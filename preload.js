@@ -64,6 +64,14 @@ function injectTitleBar() {
   if (document.getElementById('yt-native-titlebar')) return;
   if (!document.body) return;
 
+  // 隐藏原生滚动条（仍可正常滚动），避免标题栏右端被滚动条截断
+  if (!document.getElementById('yt-native-scrollbar-css')) {
+    const css = document.createElement('style');
+    css.id = 'yt-native-scrollbar-css';
+    css.textContent = 'html,body{scrollbar-width:none!important}::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}';
+    (document.head || document.documentElement).appendChild(css);
+  }
+
   const bar = document.createElement('div');
   bar.id = 'yt-native-titlebar';
   bar.style.cssText = [
@@ -106,14 +114,34 @@ function injectTitleBar() {
     '-webkit-app-region:no-drag'
   ].join(';');
 
+  // 用 DOM API 构建 SVG，避开 YouTube 的 Trusted Types (CSP 禁止 innerHTML)
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const makeIcon = (...lines) => {
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('width', '12');
+    svg.setAttribute('height', '12');
+    svg.setAttribute('viewBox', '0 0 12 12');
+    svg.setAttribute('fill', 'none');
+    for (const [x1, y1, x2, y2] of lines) {
+      const ln = document.createElementNS(SVG_NS, 'line');
+      ln.setAttribute('x1', x1); ln.setAttribute('y1', y1);
+      ln.setAttribute('x2', x2); ln.setAttribute('y2', y2);
+      ln.setAttribute('stroke', 'currentColor');
+      ln.setAttribute('stroke-width', '1.5');
+      svg.appendChild(ln);
+    }
+    return svg;
+  };
+
   const mkBtn = (label, action, hoverBg, titleText) => {
     const b = document.createElement('button');
-    b.textContent = label;
+    if (typeof label === 'string') b.textContent = label;
+    else b.appendChild(label);
     b.title = titleText || '';
     b.style.cssText = [
       'width:34px', 'height:28px', 'display:flex', 'align-items:center', 'justify-content:center',
       'background:transparent', 'color:#ddd', 'font-size:15px', 'border:none', 'border-radius:4px',
-      'cursor:pointer', 'font-family:sans-serif', 'padding:0', 'margin:0',
+      'cursor:pointer', 'font-family:sans-serif', 'padding:0', 'margin:0', 'outline:none',
       '-webkit-app-region:no-drag'
     ].join(';');
     b.onmouseenter = () => b.style.background = hoverBg;
@@ -122,21 +150,27 @@ function injectTitleBar() {
     return b;
   };
 
+  // 统一的窗口控制图标（同尺寸/同线宽，避免字符字形差异）
+  const ICON_MIN = makeIcon([1.5, 6, 10.5, 6]);
+  const ICON_CLOSE = makeIcon([2, 2, 10, 10], [10, 2, 2, 10]);
+
   // 返回按钮
   const back = mkBtn('←', () => { try { history.back(); } catch(e){} }, 'rgba(255,255,255,.15)', '返回');
   // 刷新按钮
   const refresh = mkBtn('↻', () => { try { location.reload(); } catch(e){} }, 'rgba(255,255,255,.15)', '刷新');
   // 下载按钮：直接让主进程取当前页面 URL 下载（避免隔离世界拿不到主世界函数）
   const download = mkBtn('⬇', () => { ipcRenderer.send('win-download-current'); }, 'rgba(255,255,255,.15)', '下载当前视频（mp4）');
-  // 关闭（右上角唯一按钮）
-  const close = mkBtn('✕', () => ipcRenderer.send('win-close'), '#d93025', '关闭');
+  // 最小化 / 关闭（右上角）：同款图标 + 同款 hover 背景
+  const minimize = mkBtn(ICON_MIN, () => ipcRenderer.send('win-minimize'), 'rgba(255,255,255,.15)', '最小化');
+  const close = mkBtn(ICON_CLOSE, () => ipcRenderer.send('win-close'), 'rgba(255,255,255,.15)', '关闭');
 
   // 左侧按钮区：返回 / 刷新 / 下载
   btnZoneLeft.appendChild(back);
   btnZoneLeft.appendChild(refresh);
   btnZoneLeft.appendChild(download);
 
-  // 右侧按钮区：只保留关闭
+  // 右侧按钮区：最小化 / 关闭
+  btnZone.appendChild(minimize);
   btnZone.appendChild(close);
 
   // 组装：左按钮区 + 标题(中间弹性) + 右按钮区

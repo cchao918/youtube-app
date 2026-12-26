@@ -346,14 +346,36 @@ function exportYoutubeCookies(cb) {
     .catch(() => cb(null, 0));
 }
 
+// ============ 外部工具路径（Linux / Windows 通用） ============
+function resolveTool(name) {
+  const fs = require('fs');
+  const exe = process.platform === 'win32' ? name + '.exe' : name;
+  const localBin = path.join(os.homedir(), '.local', 'bin');
+  const candidates = [
+    path.join(process.resourcesPath || __dirname, exe),
+    path.join(__dirname, exe),
+    path.join(localBin, exe)
+  ];
+  for (const p of candidates) {
+    if (fs.existsSync(p)) return { bin: p, dir: path.dirname(p) };
+  }
+  return { bin: exe, dir: localBin }; // 未找到则交给 PATH 查找
+}
+
+// yt-dlp JS 运行时参数：仅在本地装有 deno 时指定，否则由其自行获取
+function runtimeArgs() {
+  const fs = require('fs');
+  const args = ['--remote-components', 'ejs:github'];
+  const deno = resolveTool('deno');
+  if (fs.existsSync(deno.bin)) args.unshift('--js-runtimes', 'deno:' + deno.dir);
+  return args;
+}
+
 // 用 yt-dlp --get-title 快速获取视频标题（不下载）
 function getVideoTitle(url, cb) {
-  const localBin = path.join(os.homedir(), '.local', 'bin');
-  const ytdlpBin = path.join(localBin, 'yt-dlp');
+  const ytdlpBin = resolveTool('yt-dlp').bin;
   const child = spawn(ytdlpBin, [
-    url, '--get-title', '--no-playlist',
-    '--js-runtimes', 'deno:' + localBin,
-    '--remote-components', 'ejs:github'
+    url, '--get-title', '--no-playlist', ...runtimeArgs()
   ], { stdio: ['ignore', 'pipe', 'pipe'] });
   let out = '';
   child.stdout.on('data', d => out += d.toString());
@@ -365,13 +387,30 @@ function getVideoTitle(url, cb) {
 }
 
 function downloadVideo(url, callback) {
-  const localBin = path.join(os.homedir(), '.local', 'bin');
-  const ytdlpBin = path.join(localBin, 'yt-dlp');
-  const defaultDir = path.join(os.homedir(), 'Downloads');
+  const ytdlpBin = resolveTool('yt-dlp').bin;
+  // Windows 上「下载」目录可能被重定向（OneDrive / 注册表 Known Folder），
+  // app.getPath('downloads') 会读取系统真实位置，Linux 上等价于 ~/Downloads
+  let defaultDir;
+  try {
+    defaultDir = app.getPath('downloads');
+  } catch (e) {
+    defaultDir = path.join(os.homedir(), 'Downloads');
+  }
+  if (!defaultDir || !require('fs').existsSync(defaultDir)) {
+    defaultDir = path.join(os.homedir(), 'Downloads');
+  }
 
   // 1. 先拿标题，用于保存对话框默认文件名
   getVideoTitle(url, (rawTitle) => {
-    const title = (rawTitle || 'video').replace(/[\\/:*?"<>|]/g, '_').slice(0, 120);
+    // Windows 文件名不能含 \\/:*?"<>|、控制字符，且不能以点/空格结尾
+    let title = (rawTitle || 'video')
+      .replace(/[\\/:*?"<>|\x00-\x1f]/g, '_')
+      .replace(/[. ]+$/, '')
+      .trim()
+      .slice(0, 120);
+    // Windows 保留设备名（CON/PRN/AUX/NUL/COM1-9/LPT1-9）需避开
+    if (/^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i.test(title)) title = '_' + title;
+    if (!title) title = 'video';
     const defaultPath = path.join(defaultDir, title + '.mp4');
 
     // 2. 弹出保存对话框，让用户选位置和文件名

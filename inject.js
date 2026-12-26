@@ -236,8 +236,8 @@
         if (!o || typeof o !== 'object') return;
         for (const key of Object.keys(o)) {
           const k = key;
-          // 直接命中广告字段：删除
-          if (/adPlacement|playerAds|adSlots|adBreak|adSlot|getAdBreak|adBreakRequest|adType|adReasons|adPreload|adRenderer|playerAd/i.test(k)) {
+          // 直接命中广告字段：删除（adRenderer 必须锚定到词首，避免误删 commentThreadRenderer —— 含 "adRenderer" 子串）
+          if (/^adPlacement|^playerAds|^adSlots|^adBreak|^adSlot|^getAdBreak|^adBreakRequest|^adType|^adReasons|^adPreload|^adRenderer|^playerAd|^instreamAd|^companionAd/i.test(k)) {
             delete o[k];
             continue;
           }
@@ -250,7 +250,8 @@
             }
           } else if (v && typeof v === 'object') {
             // 命中 ad*Renderer 类型的节点（youtube 广告渲染器）
-            if (k.indexOf('Renderer') !== -1 && /ad|promo|sponsor/i.test(k)) { delete o[k]; continue; }
+            // 必须锚定前缀，避免误删 loadMoreButtonRenderer / commentsHeaderRenderer / badgeRenderer 等含 "ad" 的正常节点
+            if (k.indexOf('Renderer') !== -1 && /^(ad|playerAd|instreamAd|companionAd|promo|sponsor)/i.test(k)) { delete o[k]; continue; }
             kill(v);
           }
         }
